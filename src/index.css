@@ -1,0 +1,230 @@
+/* =========================================================================
+   scan-menu — global styles
+   Dark theme, violet accents, Linear/Vercel-inspired. Mobile-first.
+
+   Everything visual is driven by the CSS custom properties (variables) in
+   :root below. Change a value there and it updates everywhere — keep colors,
+   spacing, and radii here rather than hard-coding them in components.
+   ========================================================================= */
+
+:root {
+  /* --- Surfaces (dark theme) --------------------------------------------
+     Layered from darkest (app background) to lightest (raised cards). */
+  --bg: #0a0a0c;            /* page background */
+  --surface: #141417;       /* cards, panels */
+  --surface-2: #1c1c21;     /* inputs, hover states */
+  --border: #26262c;        /* hairline borders */
+
+  /* --- Text ------------------------------------------------------------- */
+  --text: #f4f4f5;          /* primary text */
+  --text-muted: #a1a1aa;    /* secondary text */
+  --text-faint: #71717a;    /* hints, placeholders */
+
+  /* --- Violet accent ---------------------------------------------------- */
+  --accent: #8b5cf6;        /* primary violet */
+  --accent-hover: #7c3aed;  /* darker on hover */
+  --accent-soft: rgba(139, 92, 246, 0.12); /* tint for backgrounds */
+  --accent-text: #c4b5fd;   /* violet text on dark */
+
+  /* --- Functional colors ------------------------------------------------ */
+  --success: #22c55e;       /* "available", confirmations */
+  --danger: #ef4444;        /* destructive actions */
+
+  /* --- Spacing scale (use these for consistent rhythm) ------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-8: 48px;
+
+  /* --- Radii ------------------------------------------------------------ */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* --- Misc ------------------------------------------------------------- */
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --max-width: 720px;       /* content column cap — keeps things phone-like */
+
+  /* Base typography / rendering */
+  color-scheme: dark;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Reset ---------------------------------------------------------------
+   Border-box everywhere and zeroed margins make layout predictable. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  /* A subtle violet glow at the top — adds depth without distracting. */
+  background-image: radial-gradient(
+    60% 40% at 50% -10%,
+    var(--accent-soft),
+    transparent 70%
+  );
+  background-attachment: fixed;
+}
+
+/* --- Headings ------------------------------------------------------------ */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+
+p { color: var(--text-muted); }
+
+/* --- Links --------------------------------------------------------------- */
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover { color: var(--accent); }
+
+/* --- Buttons (base) ------------------------------------------------------
+   .btn is the shared base; .btn-primary is the violet call-to-action.
+   Components can add their own classes on top. */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.05s ease;
+}
+.btn:hover { background: var(--surface); border-color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* --- Form fields (base) -------------------------------------------------- */
+input,
+textarea,
+select {
+  font: inherit;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input::placeholder,
+textarea::placeholder { color: var(--text-faint); }
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* --- Shared layout helpers ---------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+}
+
+/* A small violet pill/badge, e.g. for categories or "available" tags. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* --- Owner home dashboard cards -----------------------------------------
+   Single column on phones; widens to two columns on larger screens. */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.home-card {
+  display: block;
+  color: var(--text);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.home-card:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.home-card h3 { margin-bottom: var(--space-2); }
+
+/* Tablet/desktop: two columns. Mobile-first means this is the enhancement. */
+@media (min-width: 640px) {
+  .home-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- Generic placeholder used by not-yet-built pages -------------------- */
+.placeholder {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--text-muted);
+}
+.placeholder h1 { margin-bottom: var(--space-3); }
+.placeholder .emoji { font-size: 2.5rem; display: block; margin-bottom: var(--space-4); }

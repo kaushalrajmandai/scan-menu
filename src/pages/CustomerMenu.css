@@ -1,0 +1,386 @@
+/* =========================================================================
+   CustomerMenu styles — the diner-facing page. Mobile-first and the most
+   polish-sensitive surface in the app (this is what diners actually use).
+   ========================================================================= */
+
+.customer {
+  min-height: 100vh;
+}
+
+/* --- Sticky header ------------------------------------------------------- */
+.customer-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.customer-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-3);
+}
+.customer-title {
+  font-size: 1.6rem;
+}
+.customer-subtitle {
+  margin-top: var(--space-1);
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+/* --- Category quick-nav (horizontal scrolling chips) --------------------- */
+.cat-nav {
+  display: flex;
+  gap: var(--space-2);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-3);
+  overflow-x: auto;
+  /* Hide the scrollbar but keep it scrollable (touch-friendly). */
+  scrollbar-width: none;
+}
+.cat-nav::-webkit-scrollbar {
+  display: none;
+}
+.cat-nav__chip {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.cat-nav__chip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* --- Category sections --------------------------------------------------- */
+.customer-body {
+  padding-top: var(--space-5);
+}
+.cat-section {
+  margin-bottom: var(--space-6);
+  /* Offset for the sticky header when we scroll a section into view. */
+  scroll-margin-top: 130px;
+}
+.cat-section__title {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-3);
+  color: var(--text);
+}
+.cat-section__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* --- Dish card ----------------------------------------------------------- */
+.dish {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease;
+}
+.dish:hover {
+  border-color: var(--border);
+}
+.dish--off {
+  opacity: 0.5;
+}
+
+.dish__info {
+  flex: 1;
+  min-width: 0;
+}
+.dish__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dish__name {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.dish__soldout {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-full);
+  padding: 1px var(--space-2);
+}
+.dish__desc {
+  margin-top: var(--space-1);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  /* Clamp long descriptions to two lines. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dish__price {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Dish photo (optional). Square thumbnail on the right. */
+.dish__photo {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.dish__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Add / stepper control ----------------------------------------------
+   Floats over the bottom-right of the card (overlapping the photo when there
+   is one), the way food-delivery apps place their add buttons. */
+.dish__control {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+}
+.dish__add {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+.dish__add:hover {
+  background: var(--accent);
+  color: white;
+}
+.dish__add:active {
+  transform: scale(0.96);
+}
+
+/* --- Stepper (− count +) — shared by dish cards and the cart sheet -------- */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.stepper__btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.stepper__btn:active {
+  opacity: 0.7;
+}
+.stepper__count {
+  min-width: 22px;
+  text-align: center;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+/* Smaller variant used inside the cart sheet. */
+.stepper--sm {
+  box-shadow: none;
+  background: var(--surface-2);
+}
+.stepper--sm .stepper__btn {
+  width: 30px;
+  height: 30px;
+  color: var(--text);
+}
+.stepper--sm .stepper__count {
+  color: var(--text);
+}
+
+/* --- Cart (sticky bottom bar + slide-up sheet) --------------------------- */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.5);
+  animation: overlay-in 0.15s ease;
+}
+.cart {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+}
+.cart__sheet {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--space-5);
+  max-height: 60vh;
+  overflow-y: auto;
+  animation: sheet-in 0.2s ease;
+}
+.cart__sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+.cart__close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  padding: var(--space-1);
+}
+.cart__close:hover {
+  color: var(--text);
+}
+.cart__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.cart__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.cart__line-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+.cart__line-total {
+  min-width: 64px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* The always-visible bottom bar */
+.cart__bar {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  /* Extra bottom padding for phones with a home-indicator safe area. */
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+.cart__summary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 500;
+}
+.cart__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.cart__total {
+  margin-left: auto;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.cart__order {
+  flex-shrink: 0;
+}
+.cart__order--disabled {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* --- Empty state + spacers ---------------------------------------------- */
+.customer-empty {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+}
+.customer-empty .emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--space-4);
+}
+.customer-empty h1 {
+  margin-bottom: var(--space-2);
+}
+/* Keeps the last dish clear of the sticky cart bar. */
+.customer-footer-space {
+  height: 96px;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Backdrop fade (defined here too so this page doesn't depend on another
+   page's stylesheet being loaded). */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

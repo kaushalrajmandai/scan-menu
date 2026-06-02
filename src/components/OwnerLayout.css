@@ -1,0 +1,53 @@
+/* Styles for OwnerLayout — the owner-facing top bar. */
+
+.owner-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(10, 10, 12, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.owner-header__inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* Brand wordmark: "scan" in white, "menu" in violet. */
+.owner-brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.owner-brand:hover { color: var(--text); }
+.owner-brand span { color: var(--accent); }
+
+.owner-nav {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.owner-nav__link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.owner-nav__link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+/* react-router adds .active to the NavLink for the current route. */
+.owner-nav__link.active {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
